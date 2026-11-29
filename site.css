@@ -441,7 +441,7 @@ a.chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY
 }
 
 /* ================= v6: scroll-driven scenes ================= */
-[data-fx]{--fx:0;--fxp:0}
+[data-fx]{--fx:1;--fxp:0}
 [data-fx="mask"]{overflow:hidden}
 [data-fx="mask"] img{clip-path:inset(0 0 calc((1 - var(--fx)) * 100%) 0);transform:scale(calc(1.08 - var(--fx) * .08));transition:clip-path .12s linear}
 [data-fx="draw"] .plan{overflow:hidden}

@@ -353,7 +353,6 @@
     var vh=window.innerHeight||800;
     for(var i=0;i<els.length;i++){
       var el=els[i], r=el.getBoundingClientRect();
-      if(r.bottom<-vh*0.3||r.top>vh*1.3) continue;
       var p=1-Math.max(0,Math.min(1,r.top/(vh*0.85)));
       el.style.setProperty('--fx', p.toFixed(3));
       var c=(r.top+r.height*0.5-vh*0.5)/(vh*0.75);
