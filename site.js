@@ -438,7 +438,7 @@
   function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
   function measure(){S.forEach(function(s){var vh=window.innerHeight,r=s.el.getBoundingClientRect();s.top=r.top+(window.pageYOffset||0);s.len=Math.max(1,s.el.offsetHeight-vh);s.W=s.stick.clientWidth;s.H=vh;
     s.svg.setAttribute('viewBox','0 0 '+s.W+' '+s.H);s.m1.setAttribute('width',s.W);s.m1.setAttribute('height',s.H);s.ov.setAttribute('width',s.W);s.ov.setAttribute('height',s.H);
-    s.t.setAttribute('font-size',100);var bw=1;try{bw=s.t.getBBox().width||1;}catch(e){}var fs=Math.min(s.W*0.94*100/bw,s.H*0.5);s.fs=fs;s.t.setAttribute('font-size',fs);});}
+    s.t.setAttribute('font-size',100);var bw=1;try{bw=s.t.getBBox().width||1;}catch(e){}var fs=Math.min(s.W*0.94*100/bw,s.H*0.5);s.fs=fs;s.t.setAttribute('font-size',fs);s.t.setAttribute('stroke','#000');s.t.setAttribute('stroke-linejoin','round');s.t.setAttribute('stroke-width',(fs*0.075).toFixed(1));});}
   function paint(){raf=0;var y=window.pageYOffset||0;
     S.forEach(function(s){var p=clamp((y-s.top)/s.len,0,1);
       var hasLines=s.lines.length>0, u=clamp(p/(hasLines?0.36:0.6),0,1), e=u*u*(3-2*u);
