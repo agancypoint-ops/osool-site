@@ -345,23 +345,36 @@
   });
 })();
 
-/* ---------- fx engine ---------- */
+/* ---------- fx engine (rAF, cached offsets) ---------- */
 (function(){
-  var els=[];
-  function collect(){ els=[].slice.call(document.querySelectorAll('[data-fx]')); }
-  function tick(){
-    var vh=window.innerHeight||800;
+  var els=[],tops=[],heights=[],vh=800,raf=0;
+  function measure(){
+    vh=window.innerHeight||800;
+    els=[].slice.call(document.querySelectorAll('[data-fx]'));
+    var sy=window.pageYOffset||document.documentElement.scrollTop||0;
+    tops=[];heights=[];
     for(var i=0;i<els.length;i++){
-      var el=els[i], r=el.getBoundingClientRect();
-      var p=1-Math.max(0,Math.min(1,r.top/(vh*0.85)));
-      el.style.setProperty('--fx', p.toFixed(3));
-      var c=(r.top+r.height*0.5-vh*0.5)/(vh*0.75);
-      el.style.setProperty('--fxp', Math.max(-1,Math.min(1,c)).toFixed(3));
+      var r=els[i].getBoundingClientRect();
+      tops.push(r.top+sy); heights.push(r.height||1);
     }
   }
-  function start(){ collect(); tick(); }
+  function paint(){
+    raf=0;
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    for(var i=0;i<els.length;i++){
+      var t=tops[i]-y;
+      if(t>vh*1.2||t+heights[i]<-vh*0.6) continue;
+      var p=1-Math.max(0,Math.min(1,t/(vh*0.85)));
+      els[i].style.setProperty('--fx',p.toFixed(3));
+      var c=(t+heights[i]*0.5-vh*0.5)/(vh*0.75);
+      els[i].style.setProperty('--fxp',Math.max(-1,Math.min(1,c)).toFixed(3));
+    }
+  }
+  function onScroll(){ if(!raf) raf=window.requestAnimationFrame(paint); }
+  function start(){ measure(); paint(); }
   window.addEventListener('load',start);
-  window.addEventListener('scroll',tick,{passive:true});
-  window.addEventListener('resize',tick);
   document.addEventListener('DOMContentLoaded',start);
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',function(){clearTimeout(window.__fxr);window.__fxr=setTimeout(start,120);});
+  window.addEventListener('orientationchange',function(){setTimeout(start,350);});
 })();
