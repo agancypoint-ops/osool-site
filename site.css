@@ -693,3 +693,15 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;letter-spacing:-.01em}
   .lang{border-radius:11px}
   .site-header.scrolled .nav{height:58px}
 }
+/* v16: mobile header — logo at start, tools at end, no overlap */
+@media(max-width:900px){
+  .nav{height:64px;padding:0 16px;position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .nav__logo{position:static;transform:none;inset-inline-start:auto;margin:0;gap:0}
+  .nav__logo img{height:32px}
+  .nav__logo .lk-b,.nav__logo .lk-div{display:none}
+  .nav__tools{margin-inline-start:0;gap:10px}
+  .burger{width:40px;height:40px;border-radius:11px}
+  .lang{border-radius:11px;height:40px;align-items:center}
+  .lang button{padding:0 12px;font-size:12.5px;line-height:40px}
+  .site-header.scrolled .nav{height:58px}
+}
