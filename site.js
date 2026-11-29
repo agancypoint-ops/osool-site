@@ -463,3 +463,31 @@
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(start);
   start();
 })();
+
+/* ---------- reel 2: morning-to-night scrub, then framed with phone ---------- */
+(function(){
+  var el=document.querySelector('[data-dn]'); if(!el) return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var st=el.querySelector('.dn__stage'),day=el.querySelector('.dn__day'),dusk=el.querySelector('.dn__dusk'),cap=el.querySelector('.dn__cap'),glow=el.querySelector('.dn__glow'),ph=el.querySelector('.dn__phone'),ls=[].slice.call(el.querySelectorAll('.dn__l'));
+  var top=0,len=1,vh=800,raf=0;
+  function cl(v,a,b){return Math.max(a,Math.min(b,v));}
+  function m(){vh=window.innerHeight;top=el.getBoundingClientRect().top+(window.pageYOffset||0);len=Math.max(1,el.offsetHeight-vh);}
+  function paint(){raf=0;var p=cl(((window.pageYOffset||0)-top)/len,0,1);
+    var L=cl(p/0.55,0,1);                       // light 0 morning -> 1 night
+    day.style.opacity=(1-cl((L-0.25)/0.55,0,1)).toFixed(3);
+    dusk.style.opacity=(Math.sin(cl((L-0.1)/0.7,0,1)*Math.PI)*0.9).toFixed(3);
+    var n=ls.length;
+    ls.forEach(function(l,i){var c=(i+0.5)/n*0.55,d=(p-c)/0.55*n;var op=cl(2.4-Math.abs(d)*3.2,0,1);l.style.opacity=op.toFixed(3);l.style.transform='translate3d(0,'+(d*60).toFixed(1)+'px,0)';});
+    var f=cl((p-0.58)/0.14,0,1),e=f*f*(3-2*f);   // shrink into frame
+    var W=window.innerWidth,sc=1-e*(W<700?0.4:0.42);
+    st.style.transform='translate3d(0,'+(e*vh*(W<700?0.27:0.3)).toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';
+    st.style.borderRadius=(e*26/sc).toFixed(1)+'px';
+    cap.style.opacity=cl((p-0.6)/0.1,0,1).toFixed(3);
+    var q=cl((p-0.76)/0.16,0,1),eq=1-Math.pow(1-q,3);
+    ph.style.transform='translate3d(0,'+((1-eq)*130).toFixed(1)+'%,0)';
+    if(glow)glow.style.opacity=(0.4+0.6*e).toFixed(3);
+  }
+  function on(){if(!raf)raf=requestAnimationFrame(paint);}
+  function s(){m();paint();}
+  window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',function(){setTimeout(s,100)});window.addEventListener('load',s);s();
+})();
