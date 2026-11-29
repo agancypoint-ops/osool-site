@@ -632,3 +632,21 @@ body[data-scene="s4"] .phero{margin:18px auto;width:calc(100% - 36px)}
 /* v13: elevation tint softer */
 .elv__band::before{background:linear-gradient(90deg,rgba(196,133,43,.10),rgba(196,133,43,0) 60%)}
 .elv__band:hover{border-color:rgba(196,133,43,.45)}
+
+/* ================= v14: split compositions vary by page scene ================= */
+@media(min-width:821px){
+  body[data-scene="s2"] .split{grid-template-columns:1fr;gap:28px}
+  body[data-scene="s2"] .split__media{order:-1}
+  body[data-scene="s2"] .split__media img{aspect-ratio:21/9}
+  body[data-scene="s2"] .split__text{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;align-items:start}
+  body[data-scene="s2"] .split__text .eyebrow{grid-column:1/-1}
+  body[data-scene="s2"] .split__text h2{grid-column:1/-1}
+  body[data-scene="s3"] .split{grid-template-columns:.72fr 1fr;align-items:stretch}
+  body[data-scene="s3"] .split__media img{aspect-ratio:3/4;height:100%}
+  body[data-scene="s4"] .split{grid-template-columns:1fr .86fr;align-items:end}
+  body[data-scene="s4"] .split__media{margin-bottom:-38px}
+  body[data-scene="s4"] .split__media img{aspect-ratio:5/4}
+  body[data-scene="s5"] .split{grid-template-columns:1fr .95fr}
+  body[data-scene="s5"] .split__media{order:2}
+  body[data-scene="s5"] .split__text{order:1}
+}
