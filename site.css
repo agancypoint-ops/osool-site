@@ -1,7 +1,7 @@
 /* OSOOL Development — site styles */
-@font-face{font-family:'KufiAr';src:url('../fonts/kufi.woff') format('woff');font-weight:700;font-display:swap}
-@font-face{font-family:'SansAr';src:url('../fonts/sans.woff') format('woff');font-weight:400;font-display:swap}
-@font-face{font-family:'SansAr';src:url('../fonts/sansb.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:'KufiAr';src:url('fonts_kufi.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:'SansAr';src:url('fonts_sans.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'SansAr';src:url('fonts_sansb.woff') format('woff');font-weight:700;font-display:swap}
 
 :root{
   --black:#08080A; --black-2:#101013; --black-3:#17171B; --black-4:#1F1F24;
