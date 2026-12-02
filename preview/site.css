@@ -776,3 +776,4 @@ html[lang=ar] .dn__l h3 .acc{font-style:normal}
 .dn__pl em{display:block;font-style:normal;font-size:clamp(14px,3.6vw,22px)}
 .dn__pl span{font-size:11px;color:#E0A23C}
 @media(prefers-reduced-motion:reduce){.dn{height:auto}.dn__stick{position:relative}.dn__l:first-child{opacity:1}.dn__phone{transform:none}.dn__cap{opacity:1}}
+.hw__mask{display:none!important}
