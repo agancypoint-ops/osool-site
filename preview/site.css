@@ -777,3 +777,13 @@ html[lang=ar] .dn__l h3 .acc{font-style:normal}
 .dn__pl span{font-size:11px;color:#E0A23C}
 @media(prefers-reduced-motion:reduce){.dn{height:auto}.dn__stick{position:relative}.dn__l:first-child{opacity:1}.dn__phone{transform:none}.dn__cap{opacity:1}}
 .hw__mask{display:none!important}
+
+/* page loader */
+.ld{position:fixed;inset:0;z-index:99999;background:#0a0a0b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;animation:ldout .55s cubic-bezier(.7,0,.2,1) 1.15s forwards;will-change:opacity}
+.ld img{width:min(240px,56vw);opacity:0;transform:translateY(14px);animation:ldin .8s cubic-bezier(.2,.7,.2,1) .05s forwards}
+.ld i{display:block;width:min(180px,44vw);height:2px;background:rgba(196,133,43,.25);position:relative;overflow:hidden;border-radius:2px}
+.ld i::after{content:"";position:absolute;inset:0;background:#C4852B;transform:scaleX(0);transform-origin:right;animation:ldbar .95s cubic-bezier(.6,0,.2,1) .15s forwards}
+@keyframes ldin{to{opacity:1;transform:none}}
+@keyframes ldbar{to{transform:scaleX(1)}}
+@keyframes ldout{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.ld{animation-duration:.01s;animation-delay:.2s}.ld img,.ld i::after{animation:none;opacity:1;transform:none}}
