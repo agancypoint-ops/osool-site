@@ -143,6 +143,25 @@
     }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
     for (var k = 0; k < items.length; k++) io.observe(items[k]);
 
+    // safety: if IO never fires (older webviews, suspended tabs), reveal what is in view
+    var sweep = function () {
+      var left = d.querySelectorAll('.reveal:not(.in), .wipe:not(.in), [data-count]:not(.in)');
+      for (var s = 0; s < left.length; s++) {
+        var r = left[s].getBoundingClientRect();
+        if (r.top < (w.innerHeight || 800) * 0.98 && r.bottom > 0) {
+          left[s].classList.add('in');
+          if (left[s].hasAttribute('data-count')) count(left[s]);
+        }
+      }
+    };
+    setTimeout(sweep, 1600);
+    var tick = false;
+    w.addEventListener('scroll', function () {
+      if (tick) return;
+      tick = true;
+      setTimeout(function () { tick = false; sweep(); }, 250);
+    }, { passive: true });
+
     // stagger children inside grids
     var groups = d.querySelectorAll('[data-stagger]');
     for (var g = 0; g < groups.length; g++) {
@@ -151,6 +170,8 @@
     }
   }
   function count(el) {
+    if (el.__counted) return;
+    el.__counted = 1;
     var target = parseFloat(el.getAttribute('data-count'));
     var dec = (el.getAttribute('data-dec') || '0') | 0;
     var start = null, dur = 1500;
@@ -164,6 +185,9 @@
       else el.textContent = dec ? target.toFixed(dec) : Math.round(target).toLocaleString('en-US');
     }
     w.requestAnimationFrame(step);
+    setTimeout(function () {
+      el.textContent = dec ? target.toFixed(dec) : Math.round(target).toLocaleString('en-US');
+    }, dur + 150);
   }
 
   /* ---------- word reveal ---------- */
@@ -342,6 +366,12 @@
       }
     }
     w.requestAnimationFrame(function () { d.documentElement.classList.add('loaded'); d.body.classList.add('loaded'); });
+    // loader failsafe: CSS fades it; if anything pauses the animation, hide it anyway
+    var ld = d.querySelector('.ld');
+    if (ld) setTimeout(function () {
+      ld.style.display = 'none';
+      setTimeout(function () { if (ld.parentNode) ld.parentNode.removeChild(ld); }, 500);
+    }, 2300);
   });
 })();
 
